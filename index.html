@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shokh — narxlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+/* VOICE: calm, confident designer's price list — few words, lots of black air.
+   IDEA: frosted glass cards floating over giant white lettering, like the reference.
+   PICTURE: huge "Shokh" and "Narxlar" words blurred behind glass panels.
+   COLOUR and TYPE: black and white only; Poppins 300–700.
+   LAYOUT: pill nav, intro hero, three price cards, process, contact footer; stacks on phones. */
+:root{color-scheme:dark;--bg:#050505;--ink:#f4f4f4;--mute:#9a9a9a;--line:rgba(255,255,255,.1);--glass:rgba(22,22,22,.55)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Poppins',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+
+/* nav */
+.nav{transition:background .3s,box-shadow .3s,padding .3s;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,10,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:calc(100vw - 24px)}
+.mark{width:36px;height:36px;border-radius:50%;background:#1c1c1c;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.nav a.l{padding:8px 12px;font-size:13px;color:#cfcfcf;border-radius:999px;white-space:nowrap}
+.nav a.l:hover{color:#fff}
+.nav.on{background:rgba(6,6,6,.88);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.nav a.cta{background:#f4f4f4;color:#0a0a0a;font-weight:600;font-size:13px;padding:9px 18px;border-radius:999px;white-space:nowrap;margin-left:4px}
+
+/* giant words */
+.stage{position:relative}
+.giant{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;letter-spacing:-.05em;line-height:.8;color:#fff;white-space:nowrap;pointer-events:none;user-select:none}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 64px;overflow:hidden;background:radial-gradient(70% 60% at 50% 0%,rgba(255,255,255,.07),transparent 70%)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:#cfcfcf;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#f4f4f4;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:ping 2.4s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hi{display:block;font-size:clamp(22px,3vw,34px);font-weight:500;color:#8f8f8f;margin:0;letter-spacing:-.01em}
+h1{margin:0;font-size:clamp(92px,24.6vw,322px);line-height:.86;font-weight:700;letter-spacing:-.055em;display:flex;margin-left:-.04em}
+h1 span{display:inline-block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.txt p{color:#a3a3a3;font-size:18px;margin:0 0 4px}
+.txt p b{color:#f4f4f4;font-weight:600}
+.lead{color:#bdbdbd;font-size:17px;max-width:560px;margin:0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:#f4f4f4;background:#121212;transition:transform .25s}
+.tags span:nth-child(odd){background:#f4f4f4;color:#0a0a0a;border-color:#f4f4f4}
+.tags span:hover{transform:translateY(-3px) rotate(-2deg)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.more{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:#9a9a9a}
+.more a{display:inline-flex;align-items:center;gap:6px;padding:6px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.more a:hover{color:#fff;border-color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid var(--line);background:#0c0c0c;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.w{background:#f4f4f4;color:#0a0a0a;border-color:#f4f4f4}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* pricing */
+.pricing{padding:60px 0 40px}
+.pricing .giant{top:10px;font-size:clamp(100px,21vw,260px)}
+.cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(70px,10vw,125px)}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.card.pop{border-color:rgba(255,255,255,.22);background:rgba(30,30,30,.6)}
+.top{padding:28px 28px 26px;border-bottom:1px solid var(--line)}
+.plan{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#cfcfcf}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#f4f4f4;color:#0a0a0a;font-weight:500}
+.price{font-size:clamp(40px,5vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:12px;white-space:nowrap}
+.price small{font-size:17px;font-weight:400;color:var(--mute);letter-spacing:0}
+.for{font-size:14px;color:var(--mute);margin:8px 0 0}
+.card ul{list-style:none;margin:0;padding:26px 28px 8px;display:grid;gap:14px;flex:1}
+.card li{display:flex;gap:12px;font-size:14px;color:#c9c9c9;line-height:1.5}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;background:#1d1d1d;border:1px solid var(--line);display:grid;place-items:center;margin-top:-1px}
+.tick svg{width:11px;height:11px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;padding:14px 28px 0}
+.meta span{font-size:12px;color:#bdbdbd;padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.card .btn{margin:22px 28px 28px}
+.note{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
+.sw{width:34px;height:20px;border-radius:999px;background:#f4f4f4;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#0a0a0a}
+
+/* process */
+.sec{padding:90px 0 40px}
+.sec h2{font-size:clamp(32px,4.5vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.sec .sub{color:var(--mute);margin:0 0 34px;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{padding:26px;border:1px solid var(--line);border-radius:20px;background:#0b0b0b}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f4f4f4;color:#0a0a0a;font-weight:600;font-size:14px;margin-bottom:18px}
+.step h3{font-size:18px;font-weight:600;margin:0 0 6px}
+.step p{font-size:14px;color:#a9a9a9;margin:0}
+
+/* contact */
+.contact{padding:90px 0 60px}
+.box{border:1px solid var(--line);border-radius:28px;padding:clamp(28px,5vw,56px);background:radial-gradient(120% 140% at 50% 0%,#1b1b1b 0%,#070707 60%);text-align:center}
+.box h2{margin-bottom:10px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:34px 0 28px;text-align:left}
+.links a,.links div{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.links a:hover{border-color:rgba(255,255,255,.3)}
+.links small{display:block;font-size:13px;color:var(--mute)}
+.links strong{font-weight:500;font-size:16px;white-space:nowrap}
+footer{padding:26px 0 40px;font-size:13px;color:#6f6f6f;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* motion */
+.giant span{opacity:0;filter:blur(24px);transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.giant.in span{opacity:1;filter:blur(0);transform:none}
+h1 span{opacity:0;filter:blur(18px);transform:translateY(60px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+h1.in span{opacity:1;filter:blur(0);transform:none}
+.up{animation:pop .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,opacity .8s,translate .8s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.09),transparent 60%)}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+.card:hover::before{opacity:1}
+.step{transition:transform .3s,border-color .3s}.step:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+.btn.w:hover{box-shadow:0 10px 30px rgba(255,255,255,.15)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .giant span,h1 span,.rv{opacity:1!important;filter:none!important;transform:none!important}
+  html{scroll-behavior:auto}
+}
+
+@media(max-width:900px){
+  .cards{grid-template-columns:minmax(0,1fr);max-width:480px;margin-left:auto;margin-right:auto}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .photo{max-width:420px;width:100%;margin:0 auto}
+}
+@media(max-width:600px){
+  .nav a.l.hide{display:none}
+  .hero{padding-top:100px;min-height:auto}
+  h1{font-size:27.6vw}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .side{align-items:stretch}
+  .side .btns{flex-direction:column}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .top,.card ul{padding-left:22px;padding-right:22px}
+  .meta{padding:14px 22px 0}.card .btn{margin:22px 22px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Asosiy menyu">
+  <a href="#top" class="mark" aria-label="Boshiga">S</a>
+  <a class="l hide" href="#men">Men haqimda</a>
+  <a class="l" href="#narxlar">Narxlar</a>
+  <a class="l hide" href="#jarayon">Jarayon</a>
+  <a class="l hide" href="https://porfolio-phi-neon.vercel.app">Portfolio</a>
+  <a class="l" href="#aloqa">Aloqa</a>
+  <a class="cta" href="https://t.me/tshookh">Yozish</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap" style="width:100%" id="men">
+    <span class="hi up" style="animation-delay:.1s">Salom, men</span>
+    <h1 id="g1" aria-label="SHOKH"></h1>
+    <div class="row">
+      <div class="txt up" style="animation-delay:.7s">
+        <p><b>Logo va brending dizayneri, 3 yillik tajriba.</b></p>
+        <p>Chiroyli gap emas — ishlaydigan logo qilaman.</p>
+      </div>
+      <div class="side up" style="animation-delay:.85s">
+        <div class="btns">
+          <a class="btn w" href="#narxlar">Narxlarni ko‘rish</a>
+          <a class="btn" href="https://porfolio-phi-neon.vercel.app">Portfolio ↗&#xFE0E;</a>
+          <a class="btn" href="https://forms.gle/NJnRss2c2AAiFneM8">Anketani to‘ldirish</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pricing stage" id="narxlar" aria-labelledby="ph">
+  <div class="giant" id="g2" aria-hidden="true"></div>
+  <h2 id="ph" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Narxlar</h2>
+  <div class="wrap">
+    <div class="cards" id="cards"></div>
+    <p class="note"><span class="sw" aria-hidden="true"></span>To‘lov: yarmi oldindan, qolgan yarmi ish tayyor bo‘lganda</p>
+  </div>
+</section>
+
+<section class="sec" id="jarayon">
+  <div class="wrap">
+    <h2>Ish qanday bo‘ladi</h2>
+    <p class="sub">4 ta oddiy qadam.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="contact" id="aloqa">
+  <div class="wrap">
+    <div class="box">
+      <h2 style="font-size:clamp(32px,4.5vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0">Boshlaymizmi?</h2>
+      <p class="lead" style="margin-top:10px">Paketni tanlab yozing yoki anketani to‘ldiring.</p>
+      <div class="links">
+        <a href="https://t.me/tshookh"><small>Telegram</small><strong>@tshookh</strong></a>
+        <a href="https://instagram.com/shokh_dsgn"><small>Instagram</small><strong>@shokh_dsgn</strong></a>
+        <a href="tel:+998901195909"><small>Telefon</small><strong>+998 90 119 59 09</strong></a>
+      </div>
+      <a class="btn w" href="https://forms.gle/NJnRss2c2AAiFneM8">Anketani to‘ldirish</a>
+    </div>
+    <footer><span>© 2026 Shokh — logo va brending</span><span>Onlayn ishlayman</span></footer>
+  </div>
+</section>
+
+<script>
+{
+  const plans=[
+    {name:'Start',price:200,for:'Endi boshlayotganlar uchun',days:'5 kun',fix:'2 ta tuzatish',items:['Logoning 2 ta varianti, yoqqanini tanlaysiz','Asosiy logo, oq va qora versiyasi bilan','Rang va shriftlarni tanlab beraman','Hamma fayllar: PNG, SVG, PDF']},
+    {name:'Pro',price:300,pop:true,for:'Logo + Instagram sahifa bitta uslubda',days:'7–10 kun',fix:'4 ta tuzatish',items:['Start paketidagi hammasi','Logoning 3 ta varianti, qisqa va gorizontal ko‘rinishi','Mini brendbuk — logoni qanday ishlatish','Instagram avatar va 6 ta highlights muqovasi','Logo animatsiyasi (3–5 soniya)']},
+    {name:'Premium',price:500,for:'Brendni to‘liq qilmoqchilar uchun',days:'14 kun',fix:'6 ta tuzatish',items:['Pro paketidagi hammasi','To‘liq brendbuk (20+ sahifa)','Logo animatsiyasi: intro va outro','Vizitka va narxlar ro‘yxati dizayni']}
+  ];
+  const tick='<span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.6l4.5-5" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  document.getElementById('cards').innerHTML=plans.map((p,i)=>`
+    <article class="card rv${p.pop?' pop':''}" style="transition-delay:${i*.1}s">
+      <div class="top">
+        <div class="plan"><span>${p.name}</span>${p.pop?'<span class="badge">Ko‘pchilik tanlaydi</span>':''}</div>
+        <div class="price">$${p.price}<small> / bir martalik</small></div>
+        <p class="for">${p.for}</p>
+      </div>
+      <div class="meta"><span>${p.days}</span><span>${p.fix}</span></div>
+      <ul>${p.items.map(i=>`<li>${tick}<span>${i}</span></li>`).join('')}</ul>
+      <a class="btn${p.pop?' w':''}" href="https://t.me/tshookh">${p.name} paketini tanlash</a>
+    </article>`).join('');
+
+  const steps=[
+    ['Gaplashamiz','Biznesingiz va istaklaringizni bilib olaman.'],
+    ['Variantlar','Bir nechta logo ko‘rsataman, birini tanlaysiz.'],
+    ['To‘g‘rilaymiz','Tanlanganini mukammal holga keltiraman.'],
+    ['Topshiraman','Tayyor fayllarni qo‘lingizga beraman.']
+  ];
+  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step rv" style="transition-delay:${i*.08}s"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  const split=(el,w)=>{el.innerHTML=[...w].map((c,i)=>`<span style="transition-delay:${i*.07}s">${c}</span>`).join('')};
+  const g1=document.getElementById('g1'),g2=document.getElementById('g2');
+  split(g1,'SHOKH');for(const sp of g1.children)sp.setAttribute('aria-hidden','true');split(g2,'Narxlar');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>g1.classList.add('in')));
+  document.querySelector('#jarayon h2').classList.add('rv');
+  document.querySelector('#jarayon .sub').classList.add('rv');
+  document.querySelector('.box').classList.add('rv');
+  document.querySelector('.note').classList.add('rv');
+  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=''},1400)}},{threshold:.15}):null;
+  for(const el of document.querySelectorAll('.rv,#g2')) io?io.observe(el):el.classList.add('in');
+  const nav=document.querySelector('.nav');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy=false;
+  const onScroll=()=>{busy=false;const y=scrollY;nav.classList.toggle('on',y>30);
+    if(!still){g1.style.translate=`0 ${y*.12}px`}};
+  addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+  for(const c of document.querySelectorAll('.card'))c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+}
+</script>
+</body>
+</html>
