@@ -77,6 +77,10 @@ h1 span{display:inline-block}
 .meta{display:flex;gap:8px;flex-wrap:wrap;padding:14px 28px 0}
 .meta span{font-size:12px;color:#bdbdbd;padding:5px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .card .btn{margin:22px 28px 28px}
+.dots{display:none;justify-content:center;gap:8px;margin-top:4px}
+.dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#444;cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:#f4f4f4}
+.dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .note{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mute)}
 .sw{width:34px;height:20px;border-radius:999px;background:#f4f4f4;position:relative;flex:none}
 .sw::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#0a0a0a}
@@ -134,9 +138,12 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
 }
 
 @media(max-width:900px){
-  .cards{grid-template-columns:minmax(0,1fr);max-width:480px;margin-left:auto;margin-right:auto}
+  .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:18px max(9vw,28px) 26px;-webkit-overflow-scrolling:touch}
+  .cards::-webkit-scrollbar{display:none}
+  .cards .card{flex:0 0 min(76vw,380px);scroll-snap-align:center;scroll-snap-stop:always}
+  .dots{display:flex}
   .links{grid-template-columns:minmax(0,1fr)}
-  .card.pop{order:-1;scale:1}
+  .card.pop{scale:1}
   .about{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:420px;width:100%;margin:0 auto}
 }
@@ -189,6 +196,7 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
   <h2 id="ph" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Narxlar</h2>
   <div class="wrap">
     <div class="cards" id="cards"></div>
+    <div class="dots" id="dots" aria-label="Paketlar"></div>
     <p class="note"><span class="sw" aria-hidden="true"></span>To‘lov: yarmi oldindan, qolgan yarmi ish tayyor bo‘lganda</p>
   </div>
 </section>
@@ -225,7 +233,7 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
   ];
   const tick='<span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.6l4.5-5" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   document.getElementById('cards').innerHTML=plans.map((p,i)=>`
-    <article class="card rv${p.pop?' pop':''}" style="transition-delay:${i*.1}s">
+    <article class="card${p.pop?' pop':''}">
       <div class="top">
         <div class="plan"><span>${p.name}</span>${p.pop?'<span class="badge">Eng ko‘p tanlanadi</span>':''}</div>
         <div class="price">$${p.price}<small> / bir martalik</small></div>
@@ -243,12 +251,24 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
     ['Topshiraman','Tayyor fayllarni qo‘lingizga beraman.']
   ];
   document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step rv" style="transition-delay:${i*.08}s"><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>`).join('');
+  const cardsEl=document.getElementById('cards'),dotsEl=document.getElementById('dots'),cardList=[...cardsEl.children];
+  dotsEl.innerHTML=plans.map((p,i)=>`<button type="button" aria-label="${p.name}"></button>`).join('');
+  const dotBtns=[...dotsEl.children];
+  const goTo=(i,smooth)=>{const c=cardList[i];cardsEl.scrollTo({left:c.offsetLeft-(cardsEl.clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'auto'})};
+  const mark=()=>{const mid=cardsEl.scrollLeft+cardsEl.clientWidth/2;let best=0,bd=1e9;cardList.forEach((c,i)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});dotBtns.forEach((b,i)=>b.classList.toggle('on',i===best))};
+  dotBtns.forEach((b,i)=>b.addEventListener('click',()=>goTo(i,true)));
+  cardsEl.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});
+  cardsEl.tabIndex=0;
+  cardsEl.addEventListener('keydown',e=>{const cur=dotBtns.findIndex(b=>b.classList.contains('on'));if(e.key==='ArrowRight'){e.preventDefault();goTo(Math.min(cur+1,cardList.length-1),true)}if(e.key==='ArrowLeft'){e.preventDefault();goTo(Math.max(cur-1,0),true)}});
+  const centerPro=()=>{if(cardsEl.scrollWidth>cardsEl.clientWidth+4){goTo(plans.findIndex(p=>p.pop),false)}mark()};
+  requestAnimationFrame(centerPro);addEventListener('load',centerPro);
   const split=(el,w)=>{el.innerHTML=[...w].map((c,i)=>`<span style="transition-delay:${i*.07}s">${c}</span>`).join('')};
   const g1=document.getElementById('g1'),g2=document.getElementById('g2');
   split(g1,'SHOKH');for(const sp of g1.children)sp.setAttribute('aria-hidden','true');split(g2,'Narxlar');
   requestAnimationFrame(()=>requestAnimationFrame(()=>g1.classList.add('in')));
   document.querySelector('#jarayon .phead').classList.add('rv');
   document.querySelector('.box').classList.add('rv');
+  cardsEl.classList.add('rv');
   document.querySelector('.note').classList.add('rv');
   const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=''},1400)}},{threshold:.15}):null;
   for(const el of document.querySelectorAll('.rv,#g2')) io?io.observe(el):el.classList.add('in');
