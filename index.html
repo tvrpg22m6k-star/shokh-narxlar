@@ -62,14 +62,15 @@ h1 span{display:inline-block}
 .pricing .giant{top:10px;font-size:clamp(100px,21vw,260px)}
 .cards{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(70px,10vw,125px)}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
-.card.pop{border-color:rgba(255,255,255,.22);background:rgba(30,30,30,.6)}
+.card.pop{border-color:rgba(255,255,255,.45);background:rgba(34,34,34,.7);scale:1.05;z-index:1;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 60px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12)}
+.card.pop .for{color:#e6e6e6}
 .top{padding:28px 28px 26px;border-bottom:1px solid var(--line)}
 .plan{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#cfcfcf}
 .badge{font-size:12px;padding:4px 10px;border-radius:999px;background:#f4f4f4;color:#0a0a0a;font-weight:500}
 .price{font-size:clamp(40px,5vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:12px;white-space:nowrap}
 .price small{font-size:17px;font-weight:400;color:var(--mute);letter-spacing:0}
 .for{font-size:14px;color:var(--mute);margin:8px 0 0}
-.card ul{list-style:none;margin:0;padding:26px 28px 8px;display:grid;gap:14px;flex:1}
+.card ul{list-style:none;margin:0;padding:26px 28px 8px;display:grid;gap:14px;flex:1;align-content:start}
 .card li{display:flex;gap:12px;font-size:14px;color:#c9c9c9;line-height:1.5}
 .tick{flex:none;width:22px;height:22px;border-radius:50%;background:#1d1d1d;border:1px solid var(--line);display:grid;place-items:center;margin-top:-1px}
 .tick svg{width:11px;height:11px}
@@ -84,11 +85,21 @@ h1 span{display:inline-block}
 .sec{padding:90px 0 40px}
 .sec h2{font-size:clamp(32px,4.5vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0 0 10px;text-wrap:balance}
 .sec .sub{color:var(--mute);margin:0 0 34px;max-width:560px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.step{padding:26px;border:1px solid var(--line);border-radius:20px;background:#0b0b0b}
-.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f4f4f4;color:#0a0a0a;font-weight:600;font-size:14px;margin-bottom:18px}
-.step h3{font-size:18px;font-weight:600;margin:0 0 6px}
-.step p{font-size:14px;color:#a9a9a9;margin:0}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.phead h2{font-size:clamp(56px,11vw,150px);font-weight:700;letter-spacing:-.05em;line-height:.85;margin:0}
+.phead p{color:var(--mute);margin:0 0 8px;font-size:16px;max-width:260px}
+.steps{border-bottom:1px solid var(--line)}
+.step{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1fr) 44px;align-items:center;gap:20px;padding:30px 20px;border-top:1px solid var(--line);overflow:hidden;isolation:isolate}
+.step::before{content:"";position:absolute;inset:0;z-index:-1;background:#f4f4f4;transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.step b{font-size:clamp(56px,6vw,84px);font-weight:700;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);transition:color .35s,-webkit-text-stroke-color .35s}
+.step h3{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.01em;margin:0;transition:color .35s}
+.step p{font-size:16px;color:#a3a3a3;margin:0;transition:color .35s}
+.step i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .35s,border-color .35s,color .35s}
+.step:hover::before{transform:scaleY(1)}
+.step:hover b{color:#0a0a0a;-webkit-text-stroke-color:#0a0a0a}
+.step:hover h3{color:#0a0a0a}.step:hover p{color:#3a3a3a}
+.step:hover i{transform:rotate(-45deg);border-color:#0a0a0a;color:#0a0a0a}
+@media(max-width:700px){.step{grid-template-columns:84px minmax(0,1fr);gap:6px 18px;padding:24px 6px}.step b{grid-row:span 2;font-size:56px}.step i{display:none}}
 
 /* contact */
 .contact{padding:90px 0 60px}
@@ -114,7 +125,7 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.09),transparent 60%)}
 .card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
 .card:hover::before{opacity:1}
-.step{transition:transform .3s,border-color .3s}.step:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.25)}
+
 .btn.w:hover{box-shadow:0 10px 30px rgba(255,255,255,.15)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -124,8 +135,8 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
 
 @media(max-width:900px){
   .cards{grid-template-columns:minmax(0,1fr);max-width:480px;margin-left:auto;margin-right:auto}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .links{grid-template-columns:minmax(0,1fr)}
+  .card.pop{order:-1;scale:1}
   .about{grid-template-columns:minmax(0,1fr)}
   .photo{max-width:420px;width:100%;margin:0 auto}
 }
@@ -136,7 +147,6 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
   .row{grid-template-columns:minmax(0,1fr)}
   .side{align-items:stretch}
   .side .btns{flex-direction:column}
-  .steps{grid-template-columns:minmax(0,1fr)}
   .top,.card ul{padding-left:22px;padding-right:22px}
   .meta{padding:14px 22px 0}.card .btn{margin:22px 22px 24px}
 }
@@ -185,8 +195,7 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
 
 <section class="sec" id="jarayon">
   <div class="wrap">
-    <h2>Ish qanday bo‘ladi</h2>
-    <p class="sub">4 ta oddiy qadam.</p>
+    <div class="phead"><h2>Jarayon</h2><p>Birinchi xabardan tayyor fayllargacha — 4 qadam.</p></div>
     <div class="steps" id="steps"></div>
   </div>
 </section>
@@ -210,19 +219,19 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
 <script>
 {
   const plans=[
-    {name:'Start',price:200,for:'Endi boshlayotganlar uchun',days:'5 kun',fix:'2 ta tuzatish',items:['Logoning 2 ta varianti, yoqqanini tanlaysiz','Asosiy logo, oq va qora versiyasi bilan','Rang va shriftlarni tanlab beraman','Hamma fayllar: PNG, SVG, PDF']},
-    {name:'Pro',price:300,pop:true,for:'Logo + Instagram sahifa bitta uslubda',days:'7–10 kun',fix:'4 ta tuzatish',items:['Start paketidagi hammasi','Logoning 3 ta varianti, qisqa va gorizontal ko‘rinishi','Mini brendbuk — logoni qanday ishlatish','Instagram avatar va 6 ta highlights muqovasi','Logo animatsiyasi (3–5 soniya)']},
-    {name:'Premium',price:500,for:'Brendni to‘liq qilmoqchilar uchun',days:'14 kun',fix:'6 ta tuzatish',items:['Pro paketidagi hammasi','To‘liq brendbuk (20+ sahifa)','Logo animatsiyasi: intro va outro','Vizitka va narxlar ro‘yxati dizayni']}
+    {name:'Start',price:120,for:'Endi boshlayotganlar uchun',days:'5 kun',items:['Logo dizayn','Asosiy logo, oq va qora versiyasi bilan','Rang va shriftlarni tanlab beraman','Hamma fayllar: PNG, SVG, PDF']},
+    {name:'Pro',price:250,pop:true,for:'Eng foydali tanlov: logo, Instagram va vizitka bitta uslubda',days:'7–10 kun',items:['Start paketidagi hammasi','Logoning qisqa va gorizontal ko‘rinishi','Mini brendbuk — logoni qanday ishlatish','Instagram avatar va 6 ta highlights muqovasi','Logo animatsiyasi (3–5 soniya)','Vizitka dizayni']},
+    {name:'Premium',price:420,for:'Brendni to‘liq qilmoqchilar uchun',days:'14 kun',items:['Pro paketidagi hammasi','To‘liq brendbuk (20+ sahifa)','Logo animatsiyasi: intro va outro','Narxlar ro‘yxati dizayni']}
   ];
   const tick='<span class="tick"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 5 8.6l4.5-5" stroke="#f4f4f4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
   document.getElementById('cards').innerHTML=plans.map((p,i)=>`
     <article class="card rv${p.pop?' pop':''}" style="transition-delay:${i*.1}s">
       <div class="top">
-        <div class="plan"><span>${p.name}</span>${p.pop?'<span class="badge">Ko‘pchilik tanlaydi</span>':''}</div>
+        <div class="plan"><span>${p.name}</span>${p.pop?'<span class="badge">Eng ko‘p tanlanadi</span>':''}</div>
         <div class="price">$${p.price}<small> / bir martalik</small></div>
         <p class="for">${p.for}</p>
       </div>
-      <div class="meta"><span>${p.days}</span><span>${p.fix}</span></div>
+      <div class="meta"><span>Muddat: ${p.days}</span></div>
       <ul>${p.items.map(i=>`<li>${tick}<span>${i}</span></li>`).join('')}</ul>
       <a class="btn${p.pop?' w':''}" href="https://t.me/tshookh">${p.name} paketini tanlash</a>
     </article>`).join('');
@@ -230,16 +239,15 @@ h1.in span{opacity:1;filter:blur(0);transform:none}
   const steps=[
     ['Gaplashamiz','Biznesingiz va istaklaringizni bilib olaman.'],
     ['Variantlar','Bir nechta logo ko‘rsataman, birini tanlaysiz.'],
-    ['To‘g‘rilaymiz','Tanlanganini mukammal holga keltiraman.'],
+    ['Sayqallaymiz','Tanlanganini mukammal holga keltiraman.'],
     ['Topshiraman','Tayyor fayllarni qo‘lingizga beraman.']
   ];
-  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step rv" style="transition-delay:${i*.08}s"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+  document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step rv" style="transition-delay:${i*.08}s"><b>0${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>`).join('');
   const split=(el,w)=>{el.innerHTML=[...w].map((c,i)=>`<span style="transition-delay:${i*.07}s">${c}</span>`).join('')};
   const g1=document.getElementById('g1'),g2=document.getElementById('g2');
   split(g1,'SHOKH');for(const sp of g1.children)sp.setAttribute('aria-hidden','true');split(g2,'Narxlar');
   requestAnimationFrame(()=>requestAnimationFrame(()=>g1.classList.add('in')));
-  document.querySelector('#jarayon h2').classList.add('rv');
-  document.querySelector('#jarayon .sub').classList.add('rv');
+  document.querySelector('#jarayon .phead').classList.add('rv');
   document.querySelector('.box').classList.add('rv');
   document.querySelector('.note').classList.add('rv');
   const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=''},1400)}},{threshold:.15}):null;
